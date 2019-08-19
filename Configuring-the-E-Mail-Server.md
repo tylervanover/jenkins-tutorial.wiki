@@ -152,6 +152,8 @@ After reading a variety of support forums and threads, it seemed that a few item
 * Too recent of an account
 * Poor security app
 
+#### 2FA
+
 
 
 
