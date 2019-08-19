@@ -1,3 +1,6 @@
 # Welcome!
 
 This is a small, practice repository to track my progress as I try to learn Jenkins. I'll document experiences, hiccups, and outcomes as the learning continues. As the project evolves more information will be added to this Wiki. 
+
+# Table of Contents
+- [Configuring the E-mail Server]()
