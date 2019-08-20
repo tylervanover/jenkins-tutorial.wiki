@@ -1,4 +1,4 @@
-# Configuring the E-Mail Server
+# Configuring the E-Mail Server (WIP)
 
 I'll be configuring the e-mail server from my Jenkins box so that build/other notifications will be distributed automatically.
 
@@ -22,7 +22,9 @@ We'll need to expand the configuration options available, which we can do by cli
 
 Let's fill out the notification settings: 
 
+<img src="img/mail/notification-settings.png">
 
+> NOTE: At this time I do not have a working configuration, and am tracking this as an issue for future work
 
 ## Lessons Learned
 
@@ -153,6 +155,19 @@ After reading a variety of support forums and threads, it seemed that a few item
 * Poor security app
 
 #### 2FA
+
+I do have 2FA enabled. The website for the error suggested trying an App Password. After generating an App Password and trying again, I still have no luck. 
+
+It also suggested disabling 2FA and enabling "Less Secure Apps". I've decided for now not to pursue that option due to potential security risks. 
+
+#### Account was disabled
+
+I can successfully login to my account through other services, just apparently not the Jenkins test e-mail feature. 
+
+#### Poor security app
+
+I couldn't find much evidence to suggest that the Jenkins e-mail service would be considered a poor security application. It seems as though people are having similar issues with Gmail SMTP. A very wide hit/miss ratio for certain implementations. 
+
 
 
 
