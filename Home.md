@@ -4,3 +4,4 @@ This is a small, practice repository to track my progress as I try to learn Jenk
 
 # Table of Contents
 - [Configuring the E-mail Server](Configuring-the-E-Mail-Server)
+- [Configuring the GitHub Connection](Configuring-the-GitHub-Connection)
