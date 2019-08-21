@@ -183,7 +183,7 @@ So now let's try to validate everything's working by commit and pushing to GitHu
 
 I've created a very basic Java program under src/main/java/JenkinsBuild.java in IntelliJ: 
 
-```
+```java
 public class JenkinsBuild {
     public static void main(String[] args) {
         System.out.println("Hello, world!");
@@ -249,7 +249,7 @@ To validate that Jenkins is actually "building" our source, we should make sure 
 
 So let's "break" our project: 
 
-```
+```java
     public class JenkinsBuild {
         public static void main(String[] args) {
             System.out.println("Hello, world!");
