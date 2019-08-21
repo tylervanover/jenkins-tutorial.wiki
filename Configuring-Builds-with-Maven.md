@@ -198,7 +198,7 @@ Now, if we run the jar:
 
 ```
 $ pwd
-/c/Users/yetijones/AppData/Local/Temp/target/target
+~AppData/Local/Temp/target/target
 
 $ java -jar jenkins-tutorial-1.0-SNAPSHOT.jar
 Hello, world!
