@@ -146,4 +146,72 @@ Hello, world!
 
 ## Testing Jenkins
 
+Now that we've made changes, let's commit and push to see what happens: 
+
+```
+$ git commit -m "Testing changes for Maven integration"
+[master 1c518f5] Testing changes for Maven integration
+ 2 files changed, 21 insertions(+), 2 deletions(-)
+ rename src/main/java/{ => com/tvanover/learn}/JenkinsBuild.java (81%)
+```
+
+```
+$ git push origin master
+Enumerating objects: 15, done.
+Counting objects: 100% (15/15), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (10/10), 1.08 KiB | 183.00 KiB/s, done.
+Total 10 (delta 1), reused 0 (delta 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/tylervanover/jenkins-tutorial.git
+   83e6c98..1c518f5  master -> master
+```
+
+### Results?
+
+When we check the delivery of our webhook, we can see a success on the PUSH event: 
+
+<img src="img/maven/maven-webhook-success.png">
+
+And we can see a good POST from `ngrok`: 
+
+<img src="img/maven/ngrok-maven-delivery-success.png">
+
+Our Jenkins box shows a build success: 
+
+<img src="img/maven/jenkins-build-success.png">
+
+So let's validate build #1. The workspace for our project shows a `target/` folder, which bodes well. 
+
+`{screenshot needed}`
+
+Let's dig in a bit further, and check the workspace files themselves. 
+
+`{screenshot needed}`
+
+We can see our generated build files listed here, including our `jenkins-tutorial-1.0-SNAPSHOT.jar`. 
+
+Finally, let's grab the files from the .ZIP folder and see if we can run the jar. I'll just extract everything to a temp folder for the time being. 
+
+Now, if we run the jar: 
+
+```
+$ pwd
+/c/Users/yetijones/AppData/Local/Temp/target/target
+
+$ java -jar jenkins-tutorial-1.0-SNAPSHOT.jar
+Hello, world!
+```
+
+**Great!** Our Jenkins process allows us to now receive hooks from GitHub on a PUSH event, triggering Maven builds for our project. 
+
+Things are coming together for the future of our project's CI/CD. 
+
+## Next Steps
+
+How do we manage all of these builds? The next step for us is to investigate a repository manager, such as [Nexus Repository Manager](https://www.sonatype.com/nexus-repository-sonatype). 
+
+Essentially, we'll build the code in Jenkins and then deploy our targets to a repo for longer term storage (instead of cluttering up the Jenkins workspaces). 
+
 
