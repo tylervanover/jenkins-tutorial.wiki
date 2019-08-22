@@ -184,21 +184,23 @@ Our Jenkins box shows a build success:
 
 So let's validate build #1. The workspace for our project shows a `target/` folder, which bodes well. 
 
-`{screenshot needed}`
+<img src="img/maven/target-folders-built.png">
 
 Let's dig in a bit further, and check the workspace files themselves. 
 
-`{screenshot needed}`
+<img src="img/maven/jar-file-generated.png">
 
 We can see our generated build files listed here, including our `jenkins-tutorial-1.0-SNAPSHOT.jar`. 
 
-Finally, let's grab the files from the .ZIP folder and see if we can run the jar. I'll just extract everything to a temp folder for the time being. 
+Finally, let's grab the JAR from the files and see if we can run it. I'll just run it from my downloads folder for now:
+
+<img src="img/maven/jenkins-jar-download.png">
 
 Now, if we run the jar: 
 
 ```
 $ pwd
-/c/Users/yetijones/AppData/Local/Temp/target/target
+/d/downloads/
 
 $ java -jar jenkins-tutorial-1.0-SNAPSHOT.jar
 Hello, world!
@@ -206,12 +208,90 @@ Hello, world!
 
 **Great!** Our Jenkins process allows us to now receive hooks from GitHub on a PUSH event, triggering Maven builds for our project. 
 
-Things are coming together for the future of our project's CI/CD. 
+## Sanity Check
+
+Now that we have build steps in place, let's verify by breaking our build once again. We'll modify the source code slightly to ensure the maven build isn't successful:
+
+```java
+package com.tvanover.learn;
+
+public class JenkinsBuild {
+    public static void main(String[] args) {
+        System.out.println("Hello, world!");
+        System.Break.This.Won'tCompile'; // This is going to break
+    }
+}
+```
+
+Next we'll stage the changes and commit: 
+
+```
+$ git add .
+
+$ git commit -m "This is going to break our maven build"
+[master 48775c8] This is going to break our maven build
+ 1 file changed, 1 insertion(+)
+```
+
+And then we'll push: 
+
+```
+$ git push origin master
+Enumerating objects: 17, done.
+Counting objects: 100% (17/17), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (9/9), 626 bytes | 125.00 KiB/s, done.
+Total 9 (delta 2), reused 0 (delta 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/tylervanover/jenkins-tutorial.git
+   1c518f5..48775c8  master -> master
+```
+
+Let's verify that our webhook delivered correctly: 
+
+<img src="img/maven/maven-webhook-success-for-bad-build.png">
+
+And we have a hit on `ngrok`: 
+
+<img src="img/maven/ngrok-maven-delivery-success-bad-build.png">
+
+Finally, we should look at the Jenkins dashboard. 
+
+<img src="img/maven/jenkins-build-failure.png">
+
+**Success**! Er, I mean, **Failure**! We have a failed build, just as we would expect. If we inspect the build log we can see what was the root cause. 
+
+```
+[INFO] --- maven-compiler-plugin:3.1:compile (default-compile) @ jenkins-tutorial ---
+[INFO] Changes detected - recompiling the module!
+[WARNING] File encoding has not been set, using platform encoding UTF-8, i.e. build is platform dependent!
+[INFO] Compiling 1 source file to /var/jenkins_home/workspace/jenkins-tutorial-demo-mvn/target/classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /var/jenkins_home/workspace/jenkins-tutorial-demo-mvn/src/main/java/com/tvanover/learn/JenkinsBuild.java:[6,30] unclosed character literal
+[ERROR] /var/jenkins_home/workspace/jenkins-tutorial-demo-mvn/src/main/java/com/tvanover/learn/JenkinsBuild.java:[6,26] not a statement
+[ERROR] /var/jenkins_home/workspace/jenkins-tutorial-demo-mvn/src/main/java/com/tvanover/learn/JenkinsBuild.java:[6,39] unclosed character literal
+[ERROR] /var/jenkins_home/workspace/jenkins-tutorial-demo-mvn/src/main/java/com/tvanover/learn/JenkinsBuild.java:[6,32] not a statement
+[INFO] 4 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.626 s
+[INFO] Finished at: 2019-08-22T01:22:06Z
+[INFO] ------------------------------------------------------------------------
+```
+
+We should correct our build and then push back to GitHub afterward. 
 
 ## Next Steps
 
-How do we manage all of these builds? The next step for us is to investigate a repository manager, such as [Nexus Repository Manager](https://www.sonatype.com/nexus-repository-sonatype). 
+Things are coming together for the CI/CD future of our projects. However, there is another question we need to answer as builds progress. 
 
-Essentially, we'll build the code in Jenkins and then deploy our targets to a repo for longer term storage (instead of cluttering up the Jenkins workspaces). 
+How do we manage all of these builds? Over time and as the breadth of our projects grow, we'll have more difficulty tracking the various artifacts, workspaces, outputs, etc. It may become a bit of a headache, especially as we move into various stages of release, betas, and so froth. 
+
+The next step for us is to investigate a repository manager, such as [Nexus Repository Manager](https://www.sonatype.com/nexus-repository-sonatype). Essentially, we'll build the code in Jenkins and then deploy our targets to a repo for longer term storage (instead of cluttering up the Jenkins workspaces). 
 
 
