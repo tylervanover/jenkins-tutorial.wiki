@@ -1,4 +1,16 @@
-# Configuring Builds with Maven
+# Configuring Builds with Maven <!-- omit in toc -->
+
+- [Plugins](#plugins)
+- [Tool Configuration](#tool-configuration)
+  - [Maven](#maven)
+  - [Java](#java)
+- [New Project](#new-project)
+- [Code Changes](#code-changes)
+- [Manually Testing (locally)](#manually-testing-locally)
+- [Testing Jenkins](#testing-jenkins)
+  - [Results?](#results)
+- [Sanity Check](#sanity-check)
+- [Next Steps](#next-steps)
 
 In the last guide, all about [configuring the GitHub connection](Configuring-the-GitHub-Connection), I had a dummy project in place to help me validate that webhooks and PUSH events were being properly received by our Jenkins box. 
 
@@ -200,11 +212,7 @@ Now, if we run the jar:
 
 ```
 $ pwd
-<<<<<<< HEAD
 /d/downloads/
-=======
-~AppData/Local/Temp/target/target
->>>>>>> edf7111d379425f16cb20be76c425549b27291a6
 
 $ java -jar jenkins-tutorial-1.0-SNAPSHOT.jar
 Hello, world!
