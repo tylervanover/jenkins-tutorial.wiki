@@ -200,7 +200,11 @@ Now, if we run the jar:
 
 ```
 $ pwd
+<<<<<<< HEAD
 /d/downloads/
+=======
+~AppData/Local/Temp/target/target
+>>>>>>> edf7111d379425f16cb20be76c425549b27291a6
 
 $ java -jar jenkins-tutorial-1.0-SNAPSHOT.jar
 Hello, world!
