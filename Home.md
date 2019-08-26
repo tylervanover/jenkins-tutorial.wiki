@@ -6,3 +6,4 @@ This is a small, practice repository to track my progress as I try to learn Jenk
 - [Configuring the E-mail Server](Configuring-the-E-Mail-Server)
 - [Configuring the GitHub Connection](Configuring-the-GitHub-Connection)
 - [Configuring Builds with Maven](Configuring-Builds-with-Maven)
+- [Configuring Nexus Repo Manager for Deploying Builds](Configuring-Nexus-Repo-Manager-for-Deploying-Builds)

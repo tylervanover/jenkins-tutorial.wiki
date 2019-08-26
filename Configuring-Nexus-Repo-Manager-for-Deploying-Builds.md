@@ -1,5 +1,18 @@
 # Configuring Nexus Repo Manager for Deploying Builds <!-- omit in toc -->
 
+- [Nexus Repository OSS](#nexus-repository-oss)
+- [Installation](#installation)
+- [Deploy User](#deploy-user)
+- [Blob Stores](#blob-stores)
+- [Repositories](#repositories)
+- [Maven POM](#maven-pom)
+- [Maven Global Settings](#maven-global-settings)
+- [Jenkins Project Settings](#jenkins-project-settings)
+- [Closing the loop](#closing-the-loop)
+- [Webhook](#webhook)
+- [Jenkins Successes](#jenkins-successes)
+- [Nexus](#nexus)
+
 In the last guide, all about configuring our Jenkins box to [manage the Maven builds](Configuring-Builds-with-Maven.md), we tested the initial CI/CD loop that underpins our development cycle. Once the webhooks from GitHub were processed by Jenkins, and the Maven plugin built our project, we were done. 
 
 Now, we'll go one step further by having our builds be sent to their final destinations -- a repository manager.
