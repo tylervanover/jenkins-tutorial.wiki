@@ -195,7 +195,6 @@ $ git commit -m "Testing the Nexus loop is closed!"
 [master 0546e7c] Testing the Nexus loop is closed!
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-yetijones@KLONGO_SMASH MINGW64 /d/repos/jenkins-tutorial (master)
 $ git push origin master
 Enumerating objects: 17, done.
 Counting objects: 100% (17/17), done.
